@@ -1,4 +1,8 @@
+<img src="brand/final/cali-logo-claro.png" alt="Cali" width="240">
+
 # Cali: a nutrition coach you text
+
+**Demo video (42 s):** [demo/cali-demo.mp4](demo/cali-demo.mp4). Every reply in it is a real Cali answer; the chat is recreated for the edit.
 
 Cali is a chat agent built on [Keiki](https://onkeiki.com), with nutrition and video data from [Monid](https://monid.ai). It replaces a paid calorie-tracking subscription. You don't install an app or log food in forms; you text Cali the way you'd text a friend who happens to be a nutritionist.
 
@@ -8,6 +12,7 @@ Built for the Keiki + Monid contest: "an iMessage agent that replaces a paid sub
 
 - **Sets your targets from your measurements.** Cali asks for your weight, height, age, activity and goal in a normal conversation. It then works out your daily calories and protein (Mifflin-St Jeor, adjusted for your goal).
 - **Logs meals from a description.** "4 tacos al pastor and a coke" becomes ingredients with realistic grams. Values come from USDA FoodData Central through Monid, and Cali replies with what's left for the day plus one concrete tip.
+- **Logs meals from a photo.** Text a picture of your plate. Keiki turns the photo into a description, and Cali estimates each food and portion, logs it, and replies with the calories and protein. It then asks you to correct it if a count was off. A nutrition label works too: Cali reads the per-serving numbers and asks how many servings you had.
 - **Corrects mistakes.** "It was 3 eggs, not 2" re-logs the meal and fixes the day's total.
 - **Adapts every week.** When you share your weight, Cali checks your real weekly trend and moves your target up or down.
 - **Acts as a nutritionist.** It remembers your allergies, likes, diet, budget and cooking time, and writes recipes and meal plans that never include your allergens.

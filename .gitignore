@@ -4,3 +4,7 @@ data/
 receipts
 review-receipts
 .wrangler
+
+# brand work files (only the final logo set is published)
+brand/*
+!brand/final/
