@@ -1,0 +1,9 @@
+{
+  "name": "cali",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "cali", "database_id": "06ccf425-42c3-436c-9bc3-70df2aa4a166" }]
+}

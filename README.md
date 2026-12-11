@@ -1,0 +1,88 @@
+# Cali: a nutrition coach you text
+
+Cali is a chat agent built on [Keiki](https://onkeiki.com), with nutrition and video data from [Monid](https://monid.ai). It replaces a paid calorie-tracking subscription. You don't install an app or log food in forms; you text Cali the way you'd text a friend who happens to be a nutritionist.
+
+Built for the Keiki + Monid contest: "an iMessage agent that replaces a paid subscription".
+
+## What it does
+
+- **Sets your targets from your measurements.** Cali asks for your weight, height, age, activity and goal in a normal conversation. It then works out your daily calories and protein (Mifflin-St Jeor, adjusted for your goal).
+- **Logs meals from a description.** "4 tacos al pastor and a coke" becomes ingredients with realistic grams. Values come from USDA FoodData Central through Monid, and Cali replies with what's left for the day plus one concrete tip.
+- **Corrects mistakes.** "It was 3 eggs, not 2" re-logs the meal and fixes the day's total.
+- **Adapts every week.** When you share your weight, Cali checks your real weekly trend and moves your target up or down.
+- **Acts as a nutritionist.** It remembers your allergies, likes, diet, budget and cooking time, and writes recipes and meal plans that never include your allergens.
+- **Keeps a shopping list.** Ingredients from a recipe go on the list with one "yes". You can tick off what you bought, remove items, or clear the list.
+- **Writes workout routines with videos.** You ask for "20 min at home, beginner" or "leg day at the gym" and get sets, reps and rest. It finds YouTube videos through Monid and sends 2-3 links as plain text.
+- **Shows progress.** Ask "how am I doing?" to see your streak, weekly calories and weight trend.
+
+## Example chat
+
+The chat runs in Spanish here; Cali replies in whatever language you write in.
+
+```
+you:  dame una rutina de pierna para el gym, soy principiante, 40 min
+cali: Aquí tienes una rutina de pierna para el gimnasio perfecta para 40 minutos:
+      1. Prensa de piernas - 3 series de 10-12 repeticiones
+      2. Extensión de cuádriceps en máquina - 3 series de 12 repeticiones
+      3. Curl de isquiotibiales - 3 series de 12 repeticiones
+      4. Elevación de talones para gemelos - 3 series de 15 repeticiones
+      Videos para guiarte:
+      RUTINA DE PIERNAS para principiantes: https://www.youtube.com/watch?v=XoJ8-C-7Jro
+      ...
+```
+
+## How it works
+
+```
+User (iMessage / Slack)
+   │
+Keiki agent  ── system prompt + 11 webhook tools (scripts/setup.ts)
+   │  POST /tools/<name>?key=SECRET
+Cloudflare Worker (src/worker.ts) ── state in one D1 row
+   │
+Monid ── USDA nutrition ($0.02, cached forever per food)
+       └ YouTube search (free endpoint first, $0.00015 backup, cached per query)
+```
+
+- `src/coach.ts`: targets, weekly weight trend, adjustments, streaks. Pure math with no I/O.
+- `src/cali.ts`: the tools the agent calls, plus the nightly summary.
+- `src/nutrition.ts`: Monid client, USDA parsing, per-food cache and a daily spend cap.
+- `src/videos.ts`: YouTube workout search through Monid.
+- `src/server.ts`: the webhook handler, shared by local Bun and the Worker.
+- `src/worker.ts`: Cloudflare Worker entry, D1 storage and a cron for the 21:00 summary.
+- `scripts/setup.ts`: the agent's prompt and tool schemas, deployed through Keiki's API.
+
+**Spend control.** Every food lookup is cached, including misses, so the same food is never paid twice. A daily cap (`MONID_DAILY_CAP_USD`, default $0.50) stops lookups once it's reached, and after that the agent's own estimate is used. Video search uses a free endpoint first.
+
+## Run it
+
+Requires [Bun](https://bun.sh).
+
+```bash
+bun test                      # 7 tests: targets, trends, streaks, parsing, cache, lists
+```
+
+Local server (state goes in `data/cali.json`):
+
+```bash
+TOOL_SECRET=... MONID_API_KEY=... bun start
+```
+
+Deploy to Cloudflare:
+
+```bash
+npx wrangler d1 create cali   # put the id in wrangler.jsonc
+npx wrangler d1 execute cali --remote --command "CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)"
+npx wrangler secret put TOOL_SECRET
+npx wrangler secret put MONID_API_KEY
+npx wrangler secret put KEIKI_API_KEY
+npx wrangler deploy
+```
+
+Create or update the Keiki agent:
+
+```bash
+PUBLIC_URL=https://<your-worker>.workers.dev TOOL_SECRET=... KEIKI_API_KEY=... bun scripts/setup.ts
+```
+
+No keys live in this repo; they are all environment variables or Worker secrets.

@@ -1,0 +1,11 @@
+{
+  "name": "cali-imessage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun src/server.ts",
+    "setup": "bun scripts/setup.ts",
+    "test": "bun test",
+    "deploy": "npx wrangler deploy"
+  }
+}
