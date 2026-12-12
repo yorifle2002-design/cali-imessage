@@ -108,6 +108,8 @@ Monid ── USDA nutrition ($0.02, cached forever per food)
 
 **Spend control.** Every food lookup is cached, including misses, so the same food is never paid twice. A daily cap (`MONID_DAILY_CAP_USD`, default $0.50) stops lookups once it's reached, and after that the agent's own estimate is used. Video search uses a free endpoint first.
 
+**Feels like iMessage.** Replies are short blocks with emoji labels (🍽️ meal, 🔥 kcal, 💪 protein, 📊 what is left, 💡 tip, 🎥 videos), never one wall of text. Cali leaves a tapback on the meals it logs, and Keiki steering is on, so three quick texts ("comí tacos", "y una coca", "ah y un flan") get one answer.
+
 **One model per turn.** Keiki's Maru routing (`features.auto`) is turned off for Cali. With it on, a fast front model and a worker split each turn: sometimes both sent a message, and the front sometimes answered without calling the tools (a food photo went unlogged). With it off, `google/gemini-3.8-flash` runs the whole turn: it calls the tools, then sends one reply. Re-running `scripts/setup.ts` keeps this setting.
 
 ## Run it
