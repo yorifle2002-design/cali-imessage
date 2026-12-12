@@ -1,12 +1,61 @@
-<img src="brand/final/cali-logo-claro.png" alt="Cali" width="240">
+<p align="center">
+  <img src="brand/final/cali-logo-claro.png" alt="Cali" width="240">
+</p>
 
-# Cali: a nutrition coach you text
+<h1 align="center">Cali: the nutrition coach you text</h1>
+
+<p align="center">
+  <b>Cancel the calorie-tracking subscription. Just text Cali.</b><br>
+  An iMessage agent built on <a href="https://onkeiki.com">Keiki</a> with nutrition and video data from <a href="https://monid.ai">Monid</a>.
+</p>
+
+<p align="center">
+  <img alt="iMessage" src="https://img.shields.io/badge/iMessage-live-34C759?logo=imessage&logoColor=white">
+  <img alt="Keiki" src="https://img.shields.io/badge/agent-Keiki-111111">
+  <img alt="Monid" src="https://img.shields.io/badge/data-Monid-5B5BD6">
+  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/runs%20on-Cloudflare%20Workers-F38020?logo=cloudflare&logoColor=white">
+  <img alt="Bun" src="https://img.shields.io/badge/tests-bun%20test-000000?logo=bun&logoColor=white">
+</p>
+
+---
+
+## 📲 Try it now
+
+Text this number from iMessage:
+
+| Number | First message |
+| --- | --- |
+| **+1 (779) 625-1378** | `Hey I want to start tracking my calories and lose some weight (K-P27LFY)` |
+
+`K-P27LFY` is the join code for Keiki's shared line. Send it once, in your first message, so the line routes you to Cali. After that, just talk.
 
 **Demo video (42 s):** [demo/cali-demo.mp4](demo/cali-demo.mp4). Every reply in it is a real Cali answer; the chat is recreated for the edit.
 
-Cali is a chat agent built on [Keiki](https://onkeiki.com), with nutrition and video data from [Monid](https://monid.ai). It replaces a paid calorie-tracking subscription. You don't install an app or log food in forms; you text Cali the way you'd text a friend who happens to be a nutritionist.
+## 💸 Why it exists
+
+Calorie apps put the useful part (tracking, targets, meal plans) behind a monthly subscription, and you still have to open the app and fill in forms. Cali does that job in the app you already open fifty times a day.
+
+| | Subscription calorie app | Cali |
+| --- | --- | --- |
+| Where it lives | Another app to install and open | Your Messages app |
+| Logging a meal | Search a database, pick portions | "4 tacos al pastor and a coke", or a photo |
+| Targets and plans | Behind a paywall | Included |
+| Workouts | Separate app | Routines with YouTube links in the same chat |
+| Cost to run | Monthly fee | About $0.02 per new food (cached forever), capped at $0.50 a day |
 
 Built for the Keiki + Monid contest: "an iMessage agent that replaces a paid subscription".
+
+## 🧪 Verified conversation
+
+This is a real turn from the deployed agent (Keiki `talk_to_agent`, December 12, 2026). Cali's tools ran and it answered in about 8 seconds:
+
+```
+you:  Hey I want to start tracking my calories and lose some weight
+cali: You're all set up! Your daily target is 2,317 kcal and 170 g protein
+      to get you toward your 78 kg goal.
+      Whenever you eat, just text me what you had or snap a photo and I'll
+      log it for you. Have you had breakfast yet today?
+```
 
 ## What it does
 
